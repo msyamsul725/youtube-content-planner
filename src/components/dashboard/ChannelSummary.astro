@@ -1,0 +1,20 @@
+        <!-- 2. Rekap Pendapatan per Channel -->
+        <section class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-300">Rekap Pendapatan per Channel</h2>
+                    <span id="channelSummaryScopeHint" class="text-[11px] text-zinc-500"></span>
+                </div>
+                <div class="inline-flex items-center p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                    <button type="button" id="summaryScopeMonthBtn" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-white transition">
+                        Bulan Ini
+                    </button>
+                    <button type="button" id="summaryScopeAllBtn" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition">
+                        Keseluruhan
+                    </button>
+                </div>
+            </div>
+            <div id="channelSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <!-- Diisi oleh JS -->
+            </div>
+        </section>

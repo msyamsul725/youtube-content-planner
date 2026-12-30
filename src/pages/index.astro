@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import StatsBar from '../components/dashboard/StatsBar.astro';
+import ChannelSummary from '../components/dashboard/ChannelSummary.astro';
+import Toolbar from '../components/dashboard/Toolbar.astro';
+import CalendarView from '../components/views/CalendarView.astro';
+import TableView from '../components/views/TableView.astro';
+import Footer from '../components/layout/Footer.astro';
+import Modals from '../components/modals/Modals.astro';
+---
+<BaseLayout title="Jadwal Upload & Pendapatan 2027">
+  <Header />
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+    <StatsBar />
+    <ChannelSummary />
+    <Toolbar />
+    <CalendarView />
+    <TableView />
+  </main>
+  <Footer />
+  <Modals />
+  <script>
+    import '../scripts/app.js';
+  </script>
+</BaseLayout>

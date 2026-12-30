@@ -1,0 +1,92 @@
+        <!-- 3. Navigasi Bulan, Filter & Pengalih Tampilan -->
+        <section class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Month Navigation -->
+                <div class="flex items-center gap-2">
+                    <button id="prevMonthBtn" type="button" class="p-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition" title="Bulan Sebelumnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <div class="min-w-[160px] text-center">
+                        <span id="currentMonthLabel" class="text-sm sm:text-base font-extrabold text-white">Januari 2027</span>
+                    </div>
+                    <button id="nextMonthBtn" type="button" class="p-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 transition" title="Bulan Berikutnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button id="today2027Btn" type="button" class="px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition">
+                        Jan 2027
+                    </button>
+                </div>
+
+                <!-- View Toggle -->
+                <div class="inline-flex items-center p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <button id="viewCalendarBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Kalender</span>
+                    </button>
+                    <button id="viewTableBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-zinc-200 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                        </svg>
+                        <span>Daftar / Tabel</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 pt-2 border-t border-zinc-800/70">
+                <!-- Search -->
+                <div class="relative lg:col-span-4">
+                    <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+                    </svg>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Cari judul lagu atau catatan..."
+                        class="w-full pl-9 pr-8 py-2 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+                    />
+                    <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 text-sm font-bold" title="Hapus pencarian">&times;</button>
+                </div>
+
+                <!-- Channel Filter -->
+                <div class="lg:col-span-2">
+                    <select id="filterChannel" class="w-full px-3 py-2 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/60">
+                        <option value="Semua">Semua Channel</option>
+                    </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="lg:col-span-2">
+                    <select id="filterStatus" class="w-full px-3 py-2 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/60">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Ide">Ide</option>
+                        <option value="Render Blender">Render Blender</option>
+                        <option value="Edit & Thumbnail">Edit &amp; Thumbnail</option>
+                        <option value="Siap Upload">Siap Upload</option>
+                        <option value="Sudah Tayang">Sudah Tayang</option>
+                    </select>
+                </div>
+
+                <!-- Revenue Filter -->
+                <div class="lg:col-span-2">
+                    <select id="filterRevenue" class="w-full px-3 py-2 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/60">
+                        <option value="Semua">Semua Pendapatan</option>
+                        <option value="ada">Sudah Ada (&gt; Rp 0)</option>
+                        <option value="belum">Belum Ada (Rp 0)</option>
+                    </select>
+                </div>
+
+                <!-- Reset Filter -->
+                <div class="lg:col-span-2 flex items-center justify-end">
+                    <button id="resetFiltersBtn" type="button" class="w-full px-3 py-2 text-xs font-semibold rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/70 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        Reset Filter
+                    </button>
+                </div>
+            </div>
+        </section>
